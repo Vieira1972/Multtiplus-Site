@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { I18nContext } from './I18nContext';
 import type { Locale } from './I18nContext';
@@ -7,6 +7,11 @@ import es from './locales/es.json';
 import en from './locales/en.json';
 
 type Translations = typeof ptBR;
+
+// Robôs de busca e de pré-visualização de links (Google, Bing, WhatsApp, LinkedIn...)
+// sempre veem o site em português: o idioma do navegador deles costuma ser inglês,
+// e o Google indexaria a versão em inglês.
+const ROBO = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|linkedin|preview|lighthouse|google-inspectiontool/i;
 
 const locales: Record<Locale, Translations> = {
     'pt-BR': ptBR,
@@ -21,6 +26,10 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
             const savedLang = localStorage.getItem('lang') as Locale;
             if (savedLang && locales[savedLang]) {
                 return savedLang;
+            }
+
+            if (ROBO.test(navigator.userAgent)) {
+                return 'pt-BR';
             }
 
             const browserLang = navigator.language;
@@ -38,6 +47,11 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
             return 'pt-BR';
         }
     });
+
+    // Mantém o atributo lang do HTML igual ao idioma da tela (leitores de tela e buscadores).
+    useEffect(() => {
+        document.documentElement.lang = lang;
+    }, [lang]);
 
     const setLang = (newLang: Locale) => {
         setLangState(newLang);
