@@ -1,9 +1,10 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 import { publicContact } from '../config/publicContact';
 import { operationalContact } from '../config/operationalContact';
 import { EMPLOYEE_RANGES, SEGMENTS, type EmployeeRange, type Segment } from '../config/leadOptions';
 import { buildLeadPayload, submitLead } from '../services/leadService';
+import { CONTACT_PREFILL_EVENT, type ContactPrefillDetail } from '../utils/contactPrefill';
 
 const EMPTY_FORM = {
     name: '',
@@ -26,6 +27,16 @@ export const Contact = () => {
     const [submitted, setSubmitted] = useState(false);
     const [consent, setConsent] = useState(false);
     const [showConsentError, setShowConsentError] = useState(false);
+
+    useEffect(() => {
+        const handlePrefill = (event: Event) => {
+            const { message } = (event as CustomEvent<ContactPrefillDetail>).detail;
+            setSubmitted(false);
+            setFormData(prev => (prev.message.trim() ? prev : { ...prev, message }));
+        };
+        window.addEventListener(CONTACT_PREFILL_EVENT, handlePrefill);
+        return () => window.removeEventListener(CONTACT_PREFILL_EVENT, handlePrefill);
+    }, []);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
@@ -153,6 +164,7 @@ export const Contact = () => {
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700 mb-1">{t('contact.form.message')}</label>
                                         <textarea
+                                            id="contact-message"
                                             name="message"
                                             rows={4}
                                             className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1781ab] focus:ring-2 focus:ring-[#1781ab]/20 outline-none transition-all resize-none bg-white focus:bg-white"

@@ -210,6 +210,99 @@
     color: #FFFFFF;
   }
 
+  .service-card-wrap {
+    position: relative;
+  }
+
+  .service-popover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 30;
+    border-radius: 1rem;
+    border: 1px solid rgba(23, 129, 171, 0.28);
+    background: #FFFFFF;
+    padding: 1rem 1.125rem;
+    box-shadow: 0 22px 50px rgba(11, 27, 52, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+  }
+
+  .service-popover::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 2rem;
+    width: 10px;
+    height: 10px;
+    background: #FFFFFF;
+    border-left: 1px solid rgba(23, 129, 171, 0.28);
+    border-top: 1px solid rgba(23, 129, 171, 0.28);
+    transform: rotate(45deg);
+  }
+
+  /* ponte invisível entre o card e o popover, para o mouse não "cair" no espaço entre eles */
+  .service-popover::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.625rem;
+    height: 0.625rem;
+  }
+
+  .service-card-wrap.is-open .service-popover,
+  .service-card-wrap:focus-within .service-popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  @media (hover: hover) {
+    .service-card-wrap:hover .service-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+  }
+
+  .service-popover-cta {
+    margin-top: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    background: #12709A;
+    padding: 0.5rem 0.875rem;
+    color: #FFFFFF;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: background-color 160ms ease;
+  }
+
+  .service-popover-cta:hover,
+  .service-popover-cta:focus-visible {
+    background: #0E5C7E;
+  }
+
+  .service-card-wrap:hover,
+  .service-card-wrap:focus-within,
+  .service-card-wrap.is-open {
+    z-index: 20;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-popover {
+      transition: none;
+    }
+  }
+
   .service-chip {
     display: inline-flex;
     align-items: center;

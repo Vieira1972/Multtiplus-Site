@@ -59,13 +59,16 @@
         "subtitle": "We combine platforms, development, data, processes and infrastructure to create solutions aligned with each client’s context.",
         "items": [
             {
-                "title": "Odoo platform customization projects"
+                "title": "Odoo platform customization projects",
+                "description": "We build Odoo modules, reports, workflows and Python integrations so Odoo follows your process exactly. AI agents speed up development and certified consultants review every delivery."
             },
             {
-                "title": "LLM projects, high-volume data mining and conversational data solutions"
+                "title": "LLM projects, high-volume data mining and conversational data solutions",
+                "description": "We build AI agents and assistants that read documents, query company data and answer in natural language, even over large volumes of information, with security and data privacy in mind."
             },
             {
                 "title": "Custom application development",
+                "description": "When no off-the-shelf system fits, we build the application from scratch, in the technology already in your environment, with specification, testing and documentation.",
                 "items": [
                     "Python / Odoo",
                     "Java",
@@ -75,6 +78,7 @@
             },
             {
                 "title": "Organizational process engineering",
+                "description": "We map how work actually happens today, using BPMN and process mining, find the bottlenecks and redesign the area before automating.",
                 "items": [
                     "BPMN",
                     "Process mining",
@@ -83,6 +87,7 @@
             },
             {
                 "title": "Service delivery modalities:",
+                "description": "Multtiplus professionals working inside your team (body shop) or taking over an entire workstream with agreed deliverables and metrics (outsourcing).",
                 "items": [
                     "Body Shop",
                     "Outsourcing"
@@ -90,6 +95,7 @@
             },
             {
                 "title": "Computational infrastructure and cloud projects",
+                "description": "We plan, migrate and run environments on AWS, Azure, GCP and Oracle, focusing on security, availability and cost visibility.",
                 "items": [
                     "AWS",
                     "Azure",
@@ -98,15 +104,21 @@
                 ]
             },
             {
-                "title": "Database administration"
+                "title": "Database administration",
+                "description": "We take care of your databases: performance, backup, security, updates and monitoring, to keep your systems stable."
             },
             {
-                "title": "Complex Project Management"
+                "title": "Complex Project Management",
+                "description": "Project managers using agile practices and governance coordinate initiatives involving many areas, vendors and deadlines, with transparent and traceable deliveries."
             },
             {
-                "title": "Technology and/or business training"
+                "title": "Technology and/or business training",
+                "description": "Tailored classes in technology and business, from everyday Odoo use to data, AI and processes, in person or online."
             }
-        ]
+        ],
+        "hoverHint": "Hover or tap to see details",
+        "cta": "I'd like to talk about this service",
+        "ctaPrefill": "I'm interested in:"
     },
     "partners": {
         "kicker": "Strategic alliances",

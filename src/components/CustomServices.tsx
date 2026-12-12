@@ -1,11 +1,29 @@
+import { useState } from 'react';
 import { useI18n } from '../i18n';
+import { CONTACT_PREFILL_EVENT } from '../utils/contactPrefill';
 
 export const CustomServices = () => {
     const { t } = useI18n();
+    const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+    const goToContact = (serviceTitle: string) => {
+        setOpenIndex(null);
+        window.dispatchEvent(new CustomEvent(CONTACT_PREFILL_EVENT, {
+            detail: { message: `${t('customServices.ctaPrefill')} ${serviceTitle}\n\n` },
+        }));
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        window.setTimeout(() => {
+            const field = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+            if (!field) return;
+            field.focus({ preventScroll: true });
+            field.setSelectionRange(field.value.length, field.value.length);
+        }, 700);
+    };
 
     const subitemCounts = [0, 0, 4, 3, 2, 4, 0, 0, 0];
     const categories = subitemCounts.map((subitemCount, index) => ({
         title: t(`customServices.items.${index}.title`),
+        description: t(`customServices.items.${index}.description`),
         items: Array.from({ length: subitemCount }, (_, itemIndex) => t(`customServices.items.${index}.items.${itemIndex}`)),
     }));
 
@@ -23,14 +41,36 @@ export const CustomServices = () => {
                         <p className="section-subtitle">
                             {t('customServices.subtitle')}
                         </p>
+                        <p className="mt-6 text-sm font-medium text-[#6B7280]">
+                            {t('customServices.hoverHint')}
+                        </p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-                        {categories.map((category, index) => (
+                        {categories.map((category, index) => {
+                            const isOpen = openIndex === index;
+                            const popoverId = `custom-service-detail-${index}`;
+                            return (
                             <div
                                 key={category.title}
-                                className={`service-card group ${index === categories.length - 1 && categories.length % 2 === 1 ? "md:col-span-2" : ""}`}
+                                className={`service-card-wrap group ${isOpen ? "is-open" : ""} ${index === categories.length - 1 && categories.length % 2 === 1 ? "md:col-span-2" : ""}`}
+                                onMouseLeave={() => setOpenIndex((current) => (current === index ? null : current))}
+                            >
+                            <div
+                                className="service-card h-full cursor-pointer"
                                 style={{ animationDelay: `${index * 45}ms` }}
+                                tabIndex={0}
+                                role="button"
+                                aria-expanded={isOpen}
+                                aria-describedby={popoverId}
+                                onClick={() => setOpenIndex(isOpen ? null : index)}
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Enter' || event.key === ' ') {
+                                        event.preventDefault();
+                                        setOpenIndex(isOpen ? null : index);
+                                    }
+                                    if (event.key === 'Escape') setOpenIndex(null);
+                                }}
                             >
                                 <div className="flex items-start gap-3.5">
                                     <div className="service-card-marker mt-0.5">
@@ -61,7 +101,24 @@ export const CustomServices = () => {
                                     </div>
                                 </div>
                             </div>
-                        ))}
+                            <div id={popoverId} className="service-popover">
+                                <p className="text-sm leading-relaxed text-[#3D4F5D]">
+                                    {category.description}
+                                </p>
+                                <button
+                                    type="button"
+                                    className="service-popover-cta"
+                                    onClick={() => goToContact(category.title)}
+                                >
+                                    {t('customServices.cta')}
+                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M13 6l6 6-6 6" />
+                                    </svg>
+                                </button>
+                            </div>
+                            </div>
+                            );
+                        })}
                     </div>
                 </div>
             </div>
