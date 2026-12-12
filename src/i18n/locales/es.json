@@ -116,7 +116,9 @@
                 "description": "Clases a medida en tecnología y negocios, desde el uso diario de Odoo hasta datos, IA y procesos, presenciales o en línea."
             }
         ],
-        "hoverHint": "Pase el mouse o toque para ver detalles"
+        "hoverHint": "Pase el mouse o toque para ver detalles",
+        "cta": "Quiero conversar sobre este servicio",
+        "ctaPrefill": "Tengo interés en:"
     },
     "partners": {
         "kicker": "Alianzas estratégicas",

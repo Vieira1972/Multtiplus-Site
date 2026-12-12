@@ -116,7 +116,9 @@
                 "description": "Tailored classes in technology and business, from everyday Odoo use to data, AI and processes, in person or online."
             }
         ],
-        "hoverHint": "Hover or tap to see details"
+        "hoverHint": "Hover or tap to see details",
+        "cta": "I'd like to talk about this service",
+        "ctaPrefill": "I'm interested in:"
     },
     "partners": {
         "kicker": "Strategic alliances",

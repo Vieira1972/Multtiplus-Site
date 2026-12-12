@@ -116,7 +116,9 @@
                 "description": "Turmas sob medida em tecnologia e negócios, do uso do Odoo no dia a dia a dados, IA e processos, presenciais ou online."
             }
         ],
-        "hoverHint": "Passe o mouse ou toque para ver detalhes"
+        "hoverHint": "Passe o mouse ou toque para ver detalhes",
+        "cta": "Quero conversar sobre este serviço",
+        "ctaPrefill": "Tenho interesse em:"
     },
     "partners": {
         "kicker": "Alianças estratégicas",
