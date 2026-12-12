@@ -59,13 +59,16 @@
         "subtitle": "Combinamos plataformas, desenvolvimento, dados, processos e infraestrutura para criar soluções aderentes ao contexto de cada cliente.",
         "items": [
             {
-                "title": "Projeto de customizações na plataforma Odoo"
+                "title": "Projeto de customizações na plataforma Odoo",
+                "description": "Criamos módulos, relatórios, fluxos e integrações em Python para o Odoo seguir exatamente o seu processo. Agentes de IA aceleram o desenvolvimento e consultores certificados revisam cada entrega."
             },
             {
-                "title": "Desenvolvimento de projetos LLM, mineração e conversação de dados em alto volume"
+                "title": "Desenvolvimento de projetos LLM, mineração e conversação de dados em alto volume",
+                "description": "Construímos agentes de IA e assistentes que leem documentos, consultam os dados da empresa e respondem em linguagem natural, mesmo com grandes volumes de informação, com segurança e LGPD."
             },
             {
                 "title": "Desenvolvimento de aplicações sob medida",
+                "description": "Quando nenhum sistema pronto resolve, desenvolvemos a aplicação do zero, na tecnologia que já faz parte do seu ambiente, com especificação, testes e documentação.",
                 "items": [
                     "Python / Odoo",
                     "Java",
@@ -75,6 +78,7 @@
             },
             {
                 "title": "Engenharia de processos organizacionais",
+                "description": "Mapeamos como o trabalho acontece hoje, com BPMN e mineração de processos, encontramos os gargalos e redesenhamos a área antes de automatizar.",
                 "items": [
                     "BPMN",
                     "Mineração de processos",
@@ -83,6 +87,7 @@
             },
             {
                 "title": "Prestação de serviço nas modalidade:",
+                "description": "Profissionais da Multtiplus alocados no seu time (body shop) ou assumindo uma frente inteira, com entregas e indicadores combinados (outsourcing).",
                 "items": [
                     "Body Shop",
                     "Outsourcing"
@@ -90,6 +95,7 @@
             },
             {
                 "title": "Projetos de infraestrutura computacional e cloud",
+                "description": "Planejamos, migramos e operamos ambientes na AWS, Azure, GCP e Oracle, com foco em segurança, disponibilidade e custo acompanhado.",
                 "items": [
                     "AWS",
                     "Azure",
@@ -98,15 +104,19 @@
                 ]
             },
             {
-                "title": "Administração de bancos de dados"
+                "title": "Administração de bancos de dados",
+                "description": "Cuidamos dos seus bancos de dados: desempenho, backup, segurança, atualizações e monitoramento, para manter os sistemas estáveis."
             },
             {
-                "title": "Gestão de Projetos Complexos"
+                "title": "Gestão de Projetos Complexos",
+                "description": "Gerentes de projeto com práticas ágeis e governança coordenam iniciativas com muitas áreas, fornecedores e prazos, com transparência e rastreabilidade das entregas."
             },
             {
-                "title": "Treinamentos de tecnologia e/ou negócios"
+                "title": "Treinamentos de tecnologia e/ou negócios",
+                "description": "Turmas sob medida em tecnologia e negócios, do uso do Odoo no dia a dia a dados, IA e processos, presenciais ou online."
             }
-        ]
+        ],
+        "hoverHint": "Passe o mouse ou toque para ver detalhes"
     },
     "partners": {
         "kicker": "Alianças estratégicas",
