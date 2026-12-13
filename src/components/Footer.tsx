@@ -2,11 +2,13 @@ import { useI18n } from '../i18n';
 import { Link } from 'react-router-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { publicContact } from '../config/publicContact';
+import { SERVICE_CONTENT, SERVICE_SLUGS, servicePath } from '../content/servicePages';
 
 export const Footer = () => {
     // EDIT TEXTS IN: src/i18n/locales/pt-BR.json | en.json | es.json
     // Keys used here: footer.*
-    const { t } = useI18n();
+    const { t, lang } = useI18n();
+    const servicos = SERVICE_CONTENT[lang];
     const location = useLocation();
     const navigate = useNavigate();
 
@@ -22,7 +24,7 @@ export const Footer = () => {
         <footer className="bg-[#1F2430] text-[#C9CED8] pt-16 border-t border-white/10">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
 
                     {/* Brand Column */}
                     <div>
@@ -57,6 +59,20 @@ export const Footer = () => {
                             <li><button onClick={() => handleNavigation('partners')} className="text-[#A8AFBD] hover:text-white transition-colors text-left">{t('header.nav.partners')}</button></li>
                             <li><button onClick={() => handleNavigation('about')} className="text-[#A8AFBD] hover:text-white transition-colors text-left">{t('header.nav.about')}</button></li>
                             <li><button onClick={() => handleNavigation('contact')} className="text-[#A8AFBD] hover:text-white transition-colors text-left">{t('header.nav.contact')}</button></li>
+                        </ul>
+                    </div>
+
+                    {/* Serviços (páginas próprias) */}
+                    <div>
+                        <h4 className="font-bold text-lg mb-6 text-white">{servicos.common.footerTitle}</h4>
+                        <ul className="space-y-3">
+                            {SERVICE_SLUGS.map((slug) => (
+                                <li key={slug}>
+                                    <Link to={servicePath(slug)} className="text-[#A8AFBD] hover:text-white transition-colors">
+                                        {servicos.pages[slug].nav}
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 

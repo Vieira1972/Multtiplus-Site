@@ -4,6 +4,8 @@ import { Home } from './pages/Home';
 import { CookieBanner } from './components/CookieBanner';
 import { BackToTopButton } from './components/BackToTopButton';
 import { metaDaPagina, urlCanonica } from './seo';
+import { SERVICE_SLUGS, servicePath } from './content/servicePages';
+import { ServicePage } from './pages/ServicePage';
 
 // Páginas legais carregadas só quando abertas: o gerador de PDF da política de
 // privacidade é pesado e não precisa entrar no carregamento da página inicial.
@@ -62,6 +64,9 @@ export function AppShell() {
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
+            {SERVICE_SLUGS.map((slug) => (
+              <Route key={slug} path={servicePath(slug)} element={<ServicePage slug={slug} />} />
+            ))}
 
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/cookies-policy" element={<CookiesPolicy />} />

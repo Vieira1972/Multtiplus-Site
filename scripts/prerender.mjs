@@ -1,6 +1,6 @@
 // Grava o HTML pronto de cada página em dist/, depois do build normal.
 // Roda em `npm run build`, depois de `vite build` e de `vite build --ssr`.
-import { readFile, writeFile, rm } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -36,6 +36,7 @@ for (const rota of Object.keys(PAGES)) {
     html = trocar(html, '<div id="root"></div>', `<div id="root">${corpo}</div>`);
 
     const arquivo = rota === '/' ? 'index.html' : `${rota.slice(1)}.html`;
+    await mkdir(path.dirname(path.join(dist, arquivo)), { recursive: true });
     await writeFile(path.join(dist, arquivo), html);
     console.log(`pré-renderizado: ${rota} → dist/${arquivo} (${Math.round(html.length / 1024)} KB)`);
 }
