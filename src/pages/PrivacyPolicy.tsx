@@ -35,7 +35,8 @@ export const PrivacyPolicy = () => {
             versionLabel={t('legal.version')}
             updatedLabel={t('legal.updated')}
             meta={content.meta}
-            actions={
+            // O gerador de PDF só funciona no navegador; no HTML gerado no build, o botão fica de fora.
+            actions={typeof window !== 'undefined' && (
                 <PDFDownloadLink
                     document={<PrivacyPolicyPDF content={content} />}
                     fileName="multtiplus-privacy-policy-v1.0-2026-02-17.pdf"
@@ -51,7 +52,7 @@ export const PrivacyPolicy = () => {
                         </>
                     )}
                 </PDFDownloadLink>
-            }
+            )}
             footerPanel={content.dpo.email && (
                 <>
                     <div className="flex items-center gap-4 mb-4">
