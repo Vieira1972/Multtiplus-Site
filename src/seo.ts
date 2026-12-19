@@ -4,6 +4,7 @@
 // Textos seguem o Oráculo Multtiplus: "parceiro Odoo" (sem selo Silver), sem preços.
 
 import { SERVICE_META, SERVICE_SLUGS, servicePath } from './content/servicePages';
+import { CAREERS_ENABLED, CAREERS_PATH } from './config/siteFeatures';
 
 export const SITE_URL = 'https://www.multtiplus.com.br';
 
@@ -19,6 +20,16 @@ export const PAGES: Record<string, PageMeta> = {
             'Integradora de TI e parceira Odoo desde 2017. Implantação, customização e suporte do ERP Odoo, desenvolvimento sob medida, IA, cloud e consultoria em processos.',
     },
     ...Object.fromEntries(SERVICE_SLUGS.map((slug) => [servicePath(slug), SERVICE_META[slug]])),
+    // Só existe com VITE_CAREERS_ENABLED=true (texto de privacidade aprovado).
+    ...(CAREERS_ENABLED
+        ? {
+              [CAREERS_PATH]: {
+                  title: 'Trabalhe conosco | Multtiplus',
+                  description:
+                      'Vagas e banco de talentos da Multtiplus: consultoria Odoo, desenvolvimento, dados e IA, gestão de projetos. CLT, PJ ou freelancer.',
+              },
+          }
+        : {}),
     '/privacy-policy': {
         title: 'Política de Privacidade | Multtiplus',
         description:

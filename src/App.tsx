@@ -6,6 +6,8 @@ import { BackToTopButton } from './components/BackToTopButton';
 import { metaDaPagina, urlCanonica } from './seo';
 import { SERVICE_SLUGS, servicePath } from './content/servicePages';
 import { ServicePage } from './pages/ServicePage';
+import { Careers } from './pages/Careers';
+import { CAREERS_ENABLED, CAREERS_PATH } from './config/siteFeatures';
 
 // Páginas legais carregadas só quando abertas: o gerador de PDF da política de
 // privacidade é pesado e não precisa entrar no carregamento da página inicial.
@@ -67,6 +69,8 @@ export function AppShell() {
             {SERVICE_SLUGS.map((slug) => (
               <Route key={slug} path={servicePath(slug)} element={<ServicePage slug={slug} />} />
             ))}
+
+            {CAREERS_ENABLED && <Route path={CAREERS_PATH} element={<Careers />} />}
 
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/cookies-policy" element={<CookiesPolicy />} />
