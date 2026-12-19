@@ -21,7 +21,7 @@ Antes de ligar:
 1. Advogado aprova o aviso de privacidade, a caixa de aceite e o aviso sobre dados sensíveis
    (`careers.*` em `src/i18n/locales/*.json`).
 2. Trocar `CAREERS_CONSENT_VERSION` em `src/config/careerOptions.ts` pela versão aprovada.
-3. Odoo com o endpoint de candidaturas (abaixo) e `VITE_CAREERS_ENDPOINT` configurado na Vercel.
+3. Módulo `hr_external_form` instalado no Odoo e a URL do endpoint em `VITE_CAREERS_ENDPOINT` na Vercel.
 4. Incluir `https://www.multtiplus.com.br/trabalhe-conosco` em `public/sitemap.xml`.
 5. Novo deploy (as variáveis entram no build).
 
@@ -31,10 +31,10 @@ O navegador envia direto ao Odoo um `POST` `multipart/form-data` (por causa do a
 formulário de contato faz com o CRM. Sem caminho alternativo: se o envio falhar, a pessoa vê o
 erro e tenta de novo; o currículo nunca vai por WhatsApp nem por e-mail.
 
-Do lado do Odoo falta o receptor: o `crm_external_form` (repositório `multtiplus_20`) só cria
-leads do CRM e não grava anexos. É preciso estendê-lo (ou criar um módulo irmão) para criar o
-candidato no app Recrutamento, na vaga "Banco de talentos", com o currículo anexado. Esse código
-passa pela revisão do Filipe.
+Do lado do Odoo quem recebe é o módulo **`hr_external_form`** (repositório `multtiplus_20`),
+formulário **"Site Multtiplus - Trabalhe conosco"**, em Recrutamento > Configuração > Formulários
+externos. Ele cria o candidato no "Banco de talentos" com o currículo anexado. A URL do endpoint
+(`https://<odoo>/hr/external-form/<chave>`) vai em `VITE_CAREERS_ENDPOINT`.
 
 | Campo | Sempre vem | Observação |
 |---|---|---|
