@@ -243,57 +243,5 @@
         "accept": "Accept",
         "decline": "Decline",
         "link": "Learn more"
-    },
-    "careers": {
-        "kicker": "Careers",
-        "title": "Build solutions with Multtiplus",
-        "intro": "We look for Odoo consultants, developers and specialists in data, AI and project management, as employees, contractors or freelancers. Leave your résumé in our talent pool: we will reach out when an opportunity matches your profile.",
-        "form": {
-            "name": "Full name",
-            "email": "Email",
-            "phone": "Phone",
-            "city": "City and state",
-            "area": "Area of interest",
-            "workMode": "Work arrangement",
-            "level": "Level",
-            "linkedin": "LinkedIn",
-            "resume": "Résumé",
-            "message": "Message",
-            "selectPlaceholder": "Select",
-            "areaOptions": {
-                "odoo": "Odoo consulting",
-                "development": "Development",
-                "data_ai": "Data and AI",
-                "projects": "Project management",
-                "sales": "Sales",
-                "other": "Other"
-            },
-            "workModeOptions": {
-                "clt": "Employee (CLT)",
-                "pj_freelancer": "Contractor or freelancer",
-                "internship": "Internship"
-            },
-            "levelOptions": {
-                "junior": "Junior",
-                "mid": "Mid-level",
-                "senior": "Senior"
-            },
-            "sensitiveNotice": "Do not include information such as religion, health, political opinion or a photo in your résumé if you do not want to share it. It is not used in the evaluation.",
-            "resumeHint": "PDF or DOCX, up to 5 MB.",
-            "resumeError": {
-                "missing": "Attach your résumé.",
-                "type": "Send your résumé as PDF or DOCX.",
-                "size": "The file is larger than 5 MB. Send a smaller version."
-            },
-            "consentBefore": "I have read the ",
-            "privacyLink": "privacy notice",
-            "consentAfter": " and I authorize Multtiplus to keep my data and résumé for up to 12 months for hiring processes. I can ask for deletion at any time at {email}.",
-            "unavailable": "Résumé submission is temporarily unavailable.",
-            "error": "We could not send it right now. Check your connection and try again in a few minutes.",
-            "sending": "Sending...",
-            "submit": "Send application",
-            "successTitle": "Application received!",
-            "successMessage": "Thank you for your interest in Multtiplus. You will receive a confirmation email, and we will reach out when an opportunity matches your profile."
-        }
     }
 }

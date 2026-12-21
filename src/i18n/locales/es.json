@@ -243,57 +243,5 @@
         "accept": "Aceptar",
         "decline": "Rechazar",
         "link": "Saber más"
-    },
-    "careers": {
-        "kicker": "Trabaja con nosotros",
-        "title": "Construye soluciones con Multtiplus",
-        "intro": "Buscamos consultores Odoo, desarrolladores y especialistas en datos, IA y gestión de proyectos, en relación de dependencia, como contratistas o freelancers. Deja tu currículum en nuestro banco de talentos: te contactaremos cuando surja una oportunidad con tu perfil.",
-        "form": {
-            "name": "Nombre completo",
-            "email": "Correo electrónico",
-            "phone": "Teléfono",
-            "city": "Ciudad y estado",
-            "area": "Área de interés",
-            "workMode": "Modalidad de trabajo",
-            "level": "Nivel",
-            "linkedin": "LinkedIn",
-            "resume": "Currículum",
-            "message": "Mensaje",
-            "selectPlaceholder": "Selecciona",
-            "areaOptions": {
-                "odoo": "Consultoría Odoo",
-                "development": "Desarrollo",
-                "data_ai": "Datos e IA",
-                "projects": "Gestión de proyectos",
-                "sales": "Comercial",
-                "other": "Otra"
-            },
-            "workModeOptions": {
-                "clt": "Relación de dependencia (CLT)",
-                "pj_freelancer": "Contratista o freelancer",
-                "internship": "Pasantía"
-            },
-            "levelOptions": {
-                "junior": "Junior",
-                "mid": "Semi senior",
-                "senior": "Senior"
-            },
-            "sensitiveNotice": "No incluyas en el currículum información como religión, salud, opinión política o foto si no quieres compartirla. No se usa en la evaluación.",
-            "resumeHint": "PDF o DOCX, hasta 5 MB.",
-            "resumeError": {
-                "missing": "Adjunta tu currículum.",
-                "type": "Envía el currículum en PDF o DOCX.",
-                "size": "El archivo supera los 5 MB. Envía una versión más liviana."
-            },
-            "consentBefore": "Leí el ",
-            "privacyLink": "aviso de privacidad",
-            "consentAfter": " y autorizo a Multtiplus a guardar mis datos y mi currículum por hasta 12 meses para procesos de selección. Puedo pedir la eliminación en cualquier momento al correo {email}.",
-            "unavailable": "El envío de currículums no está disponible por el momento.",
-            "error": "No pudimos enviarlo ahora. Revisa tu conexión e inténtalo de nuevo en unos minutos.",
-            "sending": "Enviando...",
-            "submit": "Enviar postulación",
-            "successTitle": "¡Postulación recibida!",
-            "successMessage": "Gracias por tu interés en Multtiplus. Recibirás un correo de confirmación y te contactaremos cuando surja una oportunidad con tu perfil."
-        }
     }
 }

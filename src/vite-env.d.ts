@@ -5,10 +5,8 @@ interface ImportMetaEnv {
     readonly VITE_LEAD_ENDPOINT?: string;
     /** Customer portal of the Multtiplus Odoo. Default: https://multtiplus.odoo.com/my */
     readonly VITE_CUSTOMER_PORTAL_URL?: string;
-    /** "true" shows the /trabalhe-conosco page and its links. Anything else hides them. */
-    readonly VITE_CAREERS_ENABLED?: string;
-    /** URL of the Odoo endpoint that creates the applicant with the CV. Empty = form cannot send. */
-    readonly VITE_CAREERS_ENDPOINT?: string;
+    /** Job page of the Odoo (e.g. https://multtiplus.odoo.com/jobs). Empty = the "Trabalhe conosco" link is hidden. */
+    readonly VITE_CAREERS_URL?: string;
 }
 
 interface ImportMeta {

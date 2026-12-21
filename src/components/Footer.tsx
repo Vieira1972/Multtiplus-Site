@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { publicContact } from '../config/publicContact';
 import { SERVICE_CONTENT, SERVICE_SLUGS, servicePath } from '../content/servicePages';
-import { CAREERS_ENABLED, CAREERS_PATH, CUSTOMER_PORTAL_URL } from '../config/siteFeatures';
+import { CAREERS_URL, CUSTOMER_PORTAL_URL } from '../config/siteFeatures';
 
 export const Footer = () => {
     // EDIT TEXTS IN: src/i18n/locales/pt-BR.json | en.json | es.json
@@ -61,8 +61,8 @@ export const Footer = () => {
                             <li><button onClick={() => handleNavigation('about')} className="text-[#A8AFBD] hover:text-white transition-colors text-left">{t('header.nav.about')}</button></li>
                             <li><button onClick={() => handleNavigation('contact')} className="text-[#A8AFBD] hover:text-white transition-colors text-left">{t('header.nav.contact')}</button></li>
                             <li><a href={CUSTOMER_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="text-[#A8AFBD] hover:text-white transition-colors">{t('footer.customerArea')}</a></li>
-                            {CAREERS_ENABLED && (
-                                <li><Link to={CAREERS_PATH} className="text-[#A8AFBD] hover:text-white transition-colors">{t('footer.careers')}</Link></li>
+                            {CAREERS_URL && (
+                                <li><a href={CAREERS_URL} target="_blank" rel="noopener noreferrer" className="text-[#A8AFBD] hover:text-white transition-colors">{t('footer.careers')}</a></li>
                             )}
                         </ul>
                     </div>
