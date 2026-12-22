@@ -3,10 +3,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { LanguageSwitch } from './LanguageSwitch';
 import logoMark from '../assets/brand/logo-multtiplus-mark.png';
+import { CUSTOMER_PORTAL_URL, SUPPORT_TICKET_URL } from '../config/siteFeatures';
 
 export const Header = () => {
     // EDIT TEXTS IN: src/i18n/locales/pt-BR.json | en.json | es.json
-    // Keys used here: header.nav.home, header.nav.services, header.nav.partners, header.nav.about, header.nav.contact, header.cta
+    // Keys used here: header.nav.home, header.nav.services, header.nav.partners, header.nav.about, header.nav.contact, header.cta, header.customerArea, support.openTicket
     const { t } = useI18n();
     const location = useLocation();
     const navigate = useNavigate();
@@ -56,7 +57,7 @@ export const Header = () => {
                     </div>
 
                     {/* Desktop Navigation */}
-                    <nav className="hidden lg:flex items-center justify-center gap-8">
+                    <nav className="hidden lg:flex items-center justify-center gap-6 xl:gap-8 px-6">
                         <button onClick={() => handleNavigation('home')} className="font-medium transition-colors duration-300 text-sm uppercase tracking-wide text-gray-600 hover:text-[#1781ab] text-left">{t('header.nav.home')}</button>
                         <button onClick={() => handleNavigation('services')} className="font-medium transition-colors duration-300 text-sm uppercase tracking-wide text-gray-600 hover:text-[#1781ab] text-left">{t('header.nav.services')}</button>
                         <button onClick={() => handleNavigation('partners')} className="font-medium transition-colors duration-300 text-sm uppercase tracking-wide text-gray-600 hover:text-[#1781ab] text-left">{t('header.nav.partners')}</button>
@@ -66,11 +67,19 @@ export const Header = () => {
 
                     {/* Right Side Actions */}
                     <div className="flex-1 flex items-center justify-end gap-6">
-                        <div className="hidden lg:flex items-center gap-6">
+                        <div className="hidden lg:flex items-center gap-4">
                             <LanguageSwitch />
+                            <a
+                                href={CUSTOMER_PORTAL_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hidden xl:inline-flex px-5 py-2 rounded-full font-semibold text-sm whitespace-nowrap transition-colors border border-[#1781ab]/40 text-[#1781ab] hover:bg-[#1781ab] hover:text-white"
+                            >
+                                {t('header.customerArea')}
+                            </a>
                             <button
                                 onClick={() => handleNavigation('contact')}
-                                className="px-6 py-2 rounded-full font-semibold text-sm transition-all transform hover:-translate-y-0.5 bg-[#1781ab] hover:bg-[#136c90] text-white shadow-md"
+                                className="px-6 py-2 rounded-full font-semibold text-sm whitespace-nowrap transition-all transform hover:-translate-y-0.5 bg-[#1781ab] hover:bg-[#136c90] text-white shadow-md"
                             >
                                 {t('header.cta')}
                             </button>
@@ -116,6 +125,26 @@ export const Header = () => {
                 </nav>
                 <div className="p-8 border-t border-gray-100 flex flex-col gap-6 mb-8">
                     <LanguageSwitch />
+                    <a
+                        href={CUSTOMER_PORTAL_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="w-full py-3 rounded-full font-semibold text-sm text-center border border-[#1781ab]/40 text-[#1781ab] hover:bg-[#1781ab] hover:text-white transition-colors"
+                    >
+                        {t('header.customerArea')}
+                    </a>
+                    {SUPPORT_TICKET_URL && (
+                        <a
+                            href={SUPPORT_TICKET_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="w-full py-3 rounded-full font-semibold text-sm text-center border border-[#1781ab]/40 text-[#1781ab] hover:bg-[#1781ab] hover:text-white transition-colors"
+                        >
+                            {t('support.openTicket')}
+                        </a>
+                    )}
                     <button
                         onClick={() => { setIsMobileMenuOpen(false); handleNavigation('contact'); }}
                         className="w-full py-3 rounded-full font-semibold text-sm bg-[#1781ab] hover:bg-[#136c90] text-white shadow-md"

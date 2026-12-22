@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { publicContact } from '../config/publicContact';
 import { SERVICE_CONTENT, SERVICE_SLUGS, servicePath } from '../content/servicePages';
+import { CUSTOMER_PORTAL_URL, SUPPORT_EMAIL, SUPPORT_TICKET_URL } from '../config/siteFeatures';
 
 export const Footer = () => {
     // EDIT TEXTS IN: src/i18n/locales/pt-BR.json | en.json | es.json
-    // Keys used here: footer.*
+    // Keys used here: footer.*, support.openTicket, support.emailLabel
     const { t, lang } = useI18n();
     const servicos = SERVICE_CONTENT[lang];
     const location = useLocation();
@@ -59,6 +60,10 @@ export const Footer = () => {
                             <li><button onClick={() => handleNavigation('partners')} className="text-[#A8AFBD] hover:text-white transition-colors text-left">{t('header.nav.partners')}</button></li>
                             <li><button onClick={() => handleNavigation('about')} className="text-[#A8AFBD] hover:text-white transition-colors text-left">{t('header.nav.about')}</button></li>
                             <li><button onClick={() => handleNavigation('contact')} className="text-[#A8AFBD] hover:text-white transition-colors text-left">{t('header.nav.contact')}</button></li>
+                            <li><a href={CUSTOMER_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="text-[#A8AFBD] hover:text-white transition-colors">{t('footer.customerArea')}</a></li>
+                            {SUPPORT_TICKET_URL && (
+                                <li><a href={SUPPORT_TICKET_URL} target="_blank" rel="noopener noreferrer" className="text-[#A8AFBD] hover:text-white transition-colors">{t('support.openTicket')}</a></li>
+                            )}
                         </ul>
                     </div>
 
@@ -84,10 +89,18 @@ export const Footer = () => {
                                 <ul className="space-y-3 text-[#A8AFBD] text-sm">
                                     <li>
                                         <a href={`mailto:${publicContact.email}`} className="flex items-center gap-3 hover:text-white transition-colors group">
-                                            <svg className="w-5 h-5 text-[#C9CED8] group-hover:text-white transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 00-2-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                            <svg className="w-5 h-5 text-[#C9CED8] group-hover:text-white transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                                             <span className="underline decoration-white/30 underline-offset-4">{publicContact.email}</span>
                                         </a>
                                     </li>
+                                    {SUPPORT_EMAIL && (
+                                        <li>
+                                            <a href={`mailto:${SUPPORT_EMAIL}`} aria-label={`${t('support.emailLabel')}: ${SUPPORT_EMAIL}`} className="flex items-center gap-3 hover:text-white transition-colors group">
+                                                <svg className="w-5 h-5 text-[#C9CED8] group-hover:text-white transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                                <span className="underline decoration-white/30 underline-offset-4">{SUPPORT_EMAIL}</span>
+                                            </a>
+                                        </li>
+                                    )}
                                     <li>
                                         <a href={`https://wa.me/${publicContact.phone.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white transition-colors group">
                                             <svg className="w-5 h-5 text-[#C9CED8] group-hover:text-white transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
