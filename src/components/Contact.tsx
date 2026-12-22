@@ -2,6 +2,7 @@
 import { useI18n } from '../i18n';
 import { publicContact } from '../config/publicContact';
 import { operationalContact } from '../config/operationalContact';
+import { SUPPORT_EMAIL, SUPPORT_TICKET_URL } from '../config/siteFeatures';
 import { EMPLOYEE_RANGES, SEGMENTS, type EmployeeRange, type Segment } from '../config/leadOptions';
 import { buildLeadPayload, submitLead } from '../services/leadService';
 import { CONTACT_PREFILL_EVENT, type ContactPrefillDetail } from '../utils/contactPrefill';
@@ -20,7 +21,7 @@ const EMPTY_FORM = {
 
 export const Contact = () => {
     // EDIT TEXTS IN: src/i18n/locales/pt-BR.json | en.json | es.json
-    // Keys used here: contact.kicker, contact.title, contact.subtitle, contact.info.*, contact.form.*
+    // Keys used here: contact.kicker, contact.title, contact.subtitle, contact.info.*, contact.form.*, support.*
     const { t, lang } = useI18n();
     const [formData, setFormData] = useState(EMPTY_FORM);
     const [sending, setSending] = useState(false);
@@ -123,6 +124,12 @@ export const Contact = () => {
                         <div className="space-y-8">
                             <ContactInfoItem icon="email" label={t('contact.info.emailLabel')} value={t('contact.info.emailClickText')} href={`mailto:${publicContact.email}`} detail={publicContact.email} copyText={publicContact.email} copyLabel={t('contact.info.copy')} copiedLabel={t('contact.info.copied')} />
                             <ContactInfoItem icon="phone" label={t('contact.info.phoneLabel')} value={t('contact.info.phoneClickText')} href={`https://wa.me/${operationalContact.whatsapp}`} target="_blank" detail={publicContact.phone} />
+                            {SUPPORT_TICKET_URL && (
+                                <ContactInfoItem icon="ticket" label={t('support.ticketLabel')} value={t('support.openTicket')} href={SUPPORT_TICKET_URL} target="_blank" />
+                            )}
+                            {SUPPORT_EMAIL && (
+                                <ContactInfoItem icon="email" label={t('support.emailLabel')} value={t('support.emailClickText')} href={`mailto:${SUPPORT_EMAIL}`} detail={SUPPORT_EMAIL} copyText={SUPPORT_EMAIL} copyLabel={t('contact.info.copy')} copiedLabel={t('contact.info.copied')} />
+                            )}
                         </div>
                     </div>
 
@@ -222,7 +229,7 @@ export const Contact = () => {
     );
 };
 
-const ContactInfoItem = ({ icon, label, value, href, target, detail, copyText, copyLabel, copiedLabel }: { icon: 'email' | 'phone'; label: string; value: string; href?: string; target?: string; detail?: string; copyText?: string; copyLabel?: string; copiedLabel?: string }) => {
+const ContactInfoItem = ({ icon, label, value, href, target, detail, copyText, copyLabel, copiedLabel }: { icon: 'email' | 'phone' | 'ticket'; label: string; value: string; href?: string; target?: string; detail?: string; copyText?: string; copyLabel?: string; copiedLabel?: string }) => {
     const [copied, setCopied] = useState(false);
     const handleCopy = async () => {
         if (!copyText) return;
@@ -250,6 +257,7 @@ const ContactInfoItem = ({ icon, label, value, href, target, detail, copyText, c
         </div>
     ) : null;
     const getIcon = () => {
+        if (icon === 'ticket') return <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" /></svg>;
         if (icon === 'email') return <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>;
         return <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>;
     };

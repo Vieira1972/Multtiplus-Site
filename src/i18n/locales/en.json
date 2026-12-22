@@ -8,7 +8,8 @@
             "about": "About",
             "contact": "Contact"
         },
-        "cta": "Get in Touch"
+        "cta": "Get in Touch",
+        "customerArea": "Customer area"
     },
     "hero": {
         "badge": "Integrated solutions for your business",
@@ -206,7 +207,8 @@
         "privacy": "Privacy Policy",
         "cookies": "Cookies Policy",
         "terms": "Terms of Use",
-        "copyright": "© 2026 Multtiplus. All rights reserved."
+        "copyright": "© 2026 Multtiplus. All rights reserved.",
+        "customerArea": "Customer area"
     },
     "legal": {
         "version": "Version",
@@ -233,6 +235,12 @@
         "subtitle": "Rules and guidelines for the use of our website and services.",
         "downloadPdf": "Download PDF",
         "backToSite": "Back to site"
+    },
+    "support": {
+        "openTicket": "Open a ticket",
+        "ticketLabel": "Already a customer?",
+        "emailLabel": "Support email",
+        "emailClickText": "Click here to contact support"
     },
     "cookieBanner": {
         "title": "Cookies & Privacy",
