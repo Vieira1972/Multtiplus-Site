@@ -79,7 +79,7 @@
             },
             {
                 "title": "Organizational process consulting and engineering",
-                "description": "We map how work actually happens today, using BPMN and process mining, find the bottlenecks and redesign the area before automating.",
+                "description": "We identify improvement opportunities in your processes with process mining methods and tools: from your systems’ data, we show how work really happens, where the bottlenecks and rework are, and redesign the flow in BPMN before automating.",
                 "items": [
                     "BPMN",
                     "Process mining",
