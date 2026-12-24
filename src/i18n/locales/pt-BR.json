@@ -78,7 +78,7 @@
                 ]
             },
             {
-                "title": "Engenharia de processos organizacionais",
+                "title": "Consultoria e engenharia de processos organizacionais",
                 "description": "Mapeamos como o trabalho acontece hoje, com BPMN e mineração de processos, encontramos os gargalos e redesenhamos a área antes de automatizar.",
                 "items": [
                     "BPMN",
@@ -115,21 +115,11 @@
             {
                 "title": "Treinamentos de tecnologia e/ou negócios",
                 "description": "Turmas sob medida em tecnologia e negócios, do uso do Odoo no dia a dia a dados, IA e processos, presenciais ou online."
-            },
-            {
-                "title": "Suporte e sustentação Odoo",
-                "description": "Atendimento com SLA para quem já usa o Odoo: chamados pelo portal ou por e-mail, acompanhamento online e uma equipe que conhece o seu ambiente, inclusive os módulos feitos para a sua empresa. Contrato anual.",
-                "items": [
-                    "Chamados com SLA",
-                    "Portal do cliente",
-                    "Plano anual"
-                ]
             }
         ],
         "hoverHint": "Passe o mouse ou toque para ver detalhes",
         "cta": "Quero conversar sobre este serviço",
-        "ctaPrefill": "Tenho interesse em:",
-        "customerCta": "Já sou cliente: Área do cliente"
+        "ctaPrefill": "Tenho interesse em:"
     },
     "partners": {
         "kicker": "Alianças estratégicas",

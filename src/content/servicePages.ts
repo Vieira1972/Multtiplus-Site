@@ -33,7 +33,8 @@ export const SERVICE_SLUGS: ServiceSlug[] = [
     'desenvolvimento-sob-medida',
     'ia-e-dados',
     'cloud-e-infraestrutura',
-    'consultoria',
+    // 'consultoria' saiu do rodapé e das páginas (23/12/2026): o tema está nos cards de
+    // serviços sob demanda. Os textos abaixo ficam guardados; o endereço antigo redireciona.
 ];
 
 export const servicePath = (slug: ServiceSlug) => `/servicos/${slug}`;
