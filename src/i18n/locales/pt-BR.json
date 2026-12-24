@@ -79,7 +79,7 @@
             },
             {
                 "title": "Consultoria e engenharia de processos organizacionais",
-                "description": "Mapeamos como o trabalho acontece hoje, com BPMN e mineração de processos, encontramos os gargalos e redesenhamos a área antes de automatizar.",
+                "description": "Identificamos oportunidades de melhoria nos seus processos com metodologias e ferramentas de mineração de processos: a partir dos dados dos seus sistemas, mostramos como o trabalho realmente acontece, onde estão os gargalos e os retrabalhos, e redesenhamos o fluxo em BPMN antes de automatizar.",
                 "items": [
                     "BPMN",
                     "Mineração de processos",
