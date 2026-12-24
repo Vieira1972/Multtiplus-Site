@@ -115,11 +115,21 @@
             {
                 "title": "Capacitaciones en tecnología y/o negocios",
                 "description": "Clases a medida en tecnología y negocios, desde el uso diario de Odoo hasta datos, IA y procesos, presenciales o en línea."
+            },
+            {
+                "title": "Soporte y sustentación Odoo",
+                "description": "Atención con SLA para quien ya usa Odoo: tickets por el portal o por correo, seguimiento en línea y un equipo que conoce su entorno, incluidos los módulos hechos para su empresa. Contrato anual.",
+                "items": [
+                    "Tickets con SLA",
+                    "Portal del cliente",
+                    "Plan anual"
+                ]
             }
         ],
         "hoverHint": "Pase el mouse o toque para ver detalles",
         "cta": "Quiero conversar sobre este servicio",
-        "ctaPrefill": "Tengo interés en:"
+        "ctaPrefill": "Tengo interés en:",
+        "customerCta": "Ya soy cliente: Área del cliente"
     },
     "partners": {
         "kicker": "Alianzas estratégicas",

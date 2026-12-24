@@ -115,11 +115,21 @@
             {
                 "title": "Technology and/or business training",
                 "description": "Tailored classes in technology and business, from everyday Odoo use to data, AI and processes, in person or online."
+            },
+            {
+                "title": "Odoo support and maintenance",
+                "description": "Support with SLA for companies already on Odoo: tickets through the portal or by email, online tracking and a team that knows your environment, including the modules built for your company. Annual contract.",
+                "items": [
+                    "SLA-based tickets",
+                    "Customer portal",
+                    "Annual plan"
+                ]
             }
         ],
         "hoverHint": "Hover or tap to see details",
         "cta": "I'd like to talk about this service",
-        "ctaPrefill": "I'm interested in:"
+        "ctaPrefill": "I'm interested in:",
+        "customerCta": "Already a customer: Customer area"
     },
     "partners": {
         "kicker": "Strategic alliances",
