@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { useI18n } from '../i18n';
 import { CONTACT_PREFILL_EVENT } from '../utils/contactPrefill';
+import { CUSTOMER_PORTAL_URL, SUPPORT_TICKET_URL } from '../config/siteFeatures';
+
+// Card de suporte (último da lista): além do contato, leva quem já é cliente ao portal do Odoo.
+const SUPPORT_CARD_INDEX = 9;
 
 export const CustomServices = () => {
     const { t } = useI18n();
@@ -20,7 +24,7 @@ export const CustomServices = () => {
         }, 700);
     };
 
-    const subitemCounts = [0, 0, 4, 3, 2, 4, 0, 0, 0];
+    const subitemCounts = [0, 0, 4, 3, 2, 4, 0, 0, 0, 3];
     const categories = subitemCounts.map((subitemCount, index) => ({
         title: t(`customServices.items.${index}.title`),
         description: t(`customServices.items.${index}.description`),
@@ -115,6 +119,28 @@ export const CustomServices = () => {
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M13 6l6 6-6 6" />
                                     </svg>
                                 </button>
+                                {index === SUPPORT_CARD_INDEX && (
+                                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                                        <a
+                                            href={CUSTOMER_PORTAL_URL}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-sm font-semibold text-[#12709A] hover:underline"
+                                        >
+                                            {t('customServices.customerCta')}
+                                        </a>
+                                        {SUPPORT_TICKET_URL && (
+                                            <a
+                                                href={SUPPORT_TICKET_URL}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-sm font-semibold text-[#12709A] hover:underline"
+                                            >
+                                                {t('support.openTicket')}
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
                             </div>
                             </div>
                             );
